@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Furkan - Çetin - Ali Oyunu</title>
+<style>
+    body{
+        background:pink;
+        font-family:Arial;
+        text-align:center;
+        margin-top:100px;
+    }
+    h1{
+        font-size:60px;
+        text-shadow:0 0 20px black;
+    }
+    .character{
+        cursor:pointer;
+        font-size:90px;
+        transition:0.2s;
+    }
+    #healthBar{
+        width:200px;
+        height:20px;
+        background:red;
+        margin:auto;
+        margin-top:10px;
+        border-radius:10px;
+    }
+    #health{
+        height:100%;
+        width:100%;
+        background:lime;
+        border-radius:10px;
+    }
+    #level{
+        font-size:25px;
+        margin-top:15px;
+    }
+</style>
+</head>
+<body>
+
+<h1 id="name">Furkan</h1>
+<div class="character" id="char">🐶</div>
+
+<div id="healthBar"><div id="health"></div></div>
+<p id="level">Level: 1</p>
+
+<script>
+// Sesler
+let soundFurkan = new Audio("https://www.fesliyanstudios.com/play-mp3/4384"); // vak-vak yerine farklı efekt
+let soundCetin = new Audio("https://www.fesliyanstudios.com/play-mp3/6592");  // miyav sesi
+let soundAli = new Audio("https://www.fesliyanstudios.com/play-mp3/5674");    // havalı ses
+
+let stage = 1;    // 1=Furkan 2=Çetin 3=Ali Boss
+let level = 1;
+let health = 100;
+
+// Karakter tıklama
+document.getElementById("char").onclick=()=>{
+    health -= 10;
+    update();
+
+    if(stage==1) soundFurkan.play();
+    if(stage==2) soundCetin.play();
+    if(stage==3) soundAli.play();
+}
+
+// Ekranı yenile
+function update(){
+    document.getElementById("health").style.width = health+"%";
+
+    if(health<=0){
+        level++;
+        document.getElementById("level").innerHTML="Level: "+level;
+        nextStage();
+    }
+}
+
+// Bölüm geçişleri
+function nextStage(){
+    health = 100;
+
+    if(stage==1){
+        stage=2;
+        document.getElementById("name").innerHTML="Çetin";
+        document.getElementById("char").innerHTML="🐱";  // Figür değişti
+    }
+    else if(stage==2){
+        stage=3;
+        document.getElementById("name").innerHTML="Ali (BOSS)";
+        document.getElementById("char").innerHTML="🐉"; // Boss figürü
+    }
+    else{
+        alert("🎉 Boss Ali'yi yendin! Oyun bitti!");
+        stage=1;
+        document.getElementById("name").innerHTML="Furkan";
+        document.getElementById("char").innerHTML="🐶";
+    }
+}
+</script>
+
+</body>
+</html>
